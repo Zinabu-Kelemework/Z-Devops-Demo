@@ -1,0 +1,59 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Evangadi DevOps Demo</title>
+  <style>
+    :root { --bg:#0f172a; --fg:#e2e8f0; --accent:#22d3ee; --muted:#64748b; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+    body { background: radial-gradient(1200px 800px at 80% -10%, rgba(34,211,238,.12), transparent 50%),
+                    radial-gradient(1000px 600px at 10% 110%, rgba(99,102,241,.10), transparent 60%),
+                    var(--bg);
+           color: var(--fg); display: grid; place-items: center; padding: 32px; }
+    .card { width: min(920px, 92vw); background: rgba(15,23,42,.7); border: 1px solid rgba(148,163,184,.15);
+            border-radius: 24px; padding: 36px; box-shadow: 0 20px 60px rgba(0,0,0,.35);
+            backdrop-filter: blur(6px); }
+    .badge { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--muted);
+             padding: 8px 12px; border: 1px solid rgba(148,163,184,.25); border-radius: 999px; }
+    .pulse { width: 8px; height: 8px; background: #34d399; border-radius: 50%; box-shadow: 0 0 0 0 rgba(52,211,153,.7);
+             animation: pulse 2s infinite; }
+    @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(52,211,153,.7);} 70% { box-shadow: 0 0 0 14px rgba(52,211,153,0);} 100% { box-shadow: 0 0 0 0 rgba(52,211,153,0);} }
+    h1 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; margin: 18px 0 12px; }
+    h1 .accent { background: linear-gradient(90deg, var(--accent), #60a5fa 55%, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    p.lead { color: var(--muted); font-size: clamp(16px, 2vw, 20px); margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+    .kpi { padding: 16px; border: 1px solid rgba(148,163,184,.15); border-radius: 16px; background: rgba(2,6,23,.4); }
+    .kpi h3 { margin: 4px 0 6px; font-size: 14px; color: var(--muted); font-weight: 500; }
+    .kpi .num { font-weight: 700; font-size: 28px; letter-spacing: .3px; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 8px; }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(148,163,184,.25);
+           text-decoration:none; color:var(--fg); }
+    .btn:hover { border-color: rgba(148,163,184,.45); }
+    .row { display:flex; gap:12px; flex-wrap:wrap; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; background: rgba(2,6,23,.65);
+           border: 1px solid rgba(148,163,184,.18); padding: 4px 8px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge"><span class="pulse"></span> Evangadi DevOps Demo • Nginx • CodePipeline → CodeDeploy → EC2</span>
+    <h1><span class="accent">Hello, Ras Tech!</span><br/> CI/CD all the way 🚀</h1>
+    <p class="lead">This static site was deployed to an EC2 instance behind Nginx using AWS CodePipeline + CodeDeploy. Edit <code>app/index.html</code>, push to Git, and watch it roll out automatically.</p>
+    <div class="row">
+      <a class="btn" href="https://aws.amazon.com/codepipeline/">CodePipeline</a>
+      <a class="btn" href="https://aws.amazon.com/codedeploy/">CodeDeploy</a>
+      <a class="btn" href="https://nginx.org/">Nginx</a>
+    </div>
+    <section class="grid">
+      <div class="kpi"><h3>Branch</h3><div class="num">main</div></div>
+      <div class="kpi"><h3>Status</h3><div class="num">✅ Deployed</div></div>
+      <div class="kpi"><h3>Environment</h3><div class="num">EC2 (Amazon Linux 2)</div></div>
+      <div class="kpi"><h3>Owner</h3><div class="num">Evangadi</div></div>
+    </section>
+    <footer>Made with ❤️ by your CI/CD pipeline.</footer>
+  </main>
+</body>
+</html>
